@@ -980,6 +980,58 @@ class Elementor_Events_Pro_Widget extends \Elementor\Widget_Base
             ]
         );
 
+        $this->add_control(
+            'contact_info_heading',
+            [
+                'label' => esc_html__('Contact Info', 'elementor-events-pro'),
+                'type' => \Elementor\Controls_Manager::HEADING,
+                'separator' => 'before',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'contact_info_columns',
+            [
+                'label' => esc_html__('Columns', 'elementor-events-pro'),
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'default' => '2',
+                'options' => [
+                    '1' => '1',
+                    '2' => '2',
+                    '3' => '3',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eep-contact-info' => 'grid-template-columns: repeat({{VALUE}}, minmax(0, 1fr));',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'contact_info_gap',
+            [
+                'label' => esc_html__('Gap', 'elementor-events-pro'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 30,
+                    ],
+                    'em' => [
+                        'min' => 0,
+                        'max' => 2,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 8,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eep-contact-info' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
         $this->end_controls_section();
 
         // 5. BADGE STYLING
@@ -1552,6 +1604,12 @@ class Elementor_Events_Pro_Widget extends \Elementor\Widget_Base
                 'value' => 'yes',
                 'compare' => '='
             ];
+        } elseif ($settings['event_filter'] === 'ongoing') {
+            $args['meta_query'][] = [
+                'key' => '_event_status',
+                'value' => 'ongoing',
+                'compare' => '='
+            ];
         }
 
         // Category filtering
@@ -1833,7 +1891,7 @@ class Elementor_Events_Pro_Widget extends \Elementor\Widget_Base
                                 if ($should_show_element('organizer_email', $organizer_email)):
                                     $rendered_elements[] = 'organizer_email';
                                 ?>
-                                    <div class="eep-event-organizer-email eep-event-meta-item">
+                                    <div class="eep-event-organizer-email eep-event-meta-item eep-contact-info-item">
                                         <span class="dashicons dashicons-email"></span>
                                         <a href="mailto:<?php echo esc_attr($organizer_email); ?>">
                                             <?php echo esc_html($organizer_email); ?>
@@ -1847,7 +1905,7 @@ class Elementor_Events_Pro_Widget extends \Elementor\Widget_Base
                                 if ($should_show_element('organizer_phone', $organizer_phone)):
                                     $rendered_elements[] = 'organizer_phone';
                                 ?>
-                                    <div class="eep-event-organizer-phone eep-event-meta-item">
+                                    <div class="eep-event-organizer-phone eep-event-meta-item eep-contact-info-item">
                                         <span class="dashicons dashicons-phone"></span>
                                         <a href="tel:<?php echo esc_attr($organizer_phone); ?>">
                                             <?php echo esc_html($organizer_phone); ?>
@@ -2066,21 +2124,25 @@ class Elementor_Events_Pro_Widget extends \Elementor\Widget_Base
                                                         <span class="dashicons dashicons-businessperson"></span>
                                                         <span class="eep-organizer-text"><?php echo esc_html($organizer); ?></span>
 
-                                                        <?php if ($should_show_element('organizer_email', $organizer_email)): ?>
-                                                            <div class="eep-event-organizer-email eep-event-meta-item">
-                                                                <span class="dashicons dashicons-email"></span>
-                                                                <a href="mailto:<?php echo esc_attr($organizer_email); ?>">
-                                                                    <?php echo esc_html($organizer_email); ?>
-                                                                </a>
-                                                            </div>
-                                                        <?php endif; ?>
+                                                        <?php if ($should_show_element('organizer_email', $organizer_email) || $should_show_element('organizer_phone', $organizer_phone)): ?>
+                                                            <div class="eep-contact-info">
+                                                                <?php if ($should_show_element('organizer_email', $organizer_email)): ?>
+                                                                    <div class="eep-event-organizer-email eep-event-meta-item eep-contact-info-item">
+                                                                        <span class="dashicons dashicons-email"></span>
+                                                                        <a href="mailto:<?php echo esc_attr($organizer_email); ?>">
+                                                                            <?php echo esc_html($organizer_email); ?>
+                                                                        </a>
+                                                                    </div>
+                                                                <?php endif; ?>
 
-                                                        <?php if ($should_show_element('organizer_phone', $organizer_phone)): ?>
-                                                            <div class="eep-event-organizer-phone eep-event-meta-item">
-                                                                <span class="dashicons dashicons-phone"></span>
-                                                                <a href="tel:<?php echo esc_attr($organizer_phone); ?>">
-                                                                    <?php echo esc_html($organizer_phone); ?>
-                                                                </a>
+                                                                <?php if ($should_show_element('organizer_phone', $organizer_phone)): ?>
+                                                                    <div class="eep-event-organizer-phone eep-event-meta-item eep-contact-info-item">
+                                                                        <span class="dashicons dashicons-phone"></span>
+                                                                        <a href="tel:<?php echo esc_attr($organizer_phone); ?>">
+                                                                            <?php echo esc_html($organizer_phone); ?>
+                                                                        </a>
+                                                                    </div>
+                                                                <?php endif; ?>
                                                             </div>
                                                         <?php endif; ?>
                                                     </div>
