@@ -1,0 +1,1763 @@
+/* Events Grid System */
+.eep-events-grid {
+    display: grid;
+    gap: 30px;
+}
+
+/* Column Classes */
+.eep-grid-1 .eep-events-grid {
+    grid-template-columns: 1fr;
+}
+
+.eep-grid-2 .eep-events-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.eep-grid-3 .eep-events-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.eep-grid-4 .eep-events-grid {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* Event Card */
+.eep-event-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    border: 1px solid #eaeaea;
+}
+
+/* .eep-event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+} */
+
+/* Featured Event */
+.eep-featured-event {
+    border-left: 4px solid #f1c40f;
+}
+
+.eep-featured-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #f1c40f;
+    color: #000;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Status Badge */
+.eep-status-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 10;
+}
+
+.eep-status-upcoming {
+    background: #3498db;
+    color: #fff;
+}
+
+.eep-status-ongoing {
+    background: #2ecc71;
+    color: #fff;
+}
+
+.eep-status-completed {
+    background: #95a5a6;
+    color: #fff;
+}
+
+.eep-status-cancelled {
+    background: #e74c3c;
+    color: #fff;
+}
+
+.eep-status-postponed {
+    background: #f39c12;
+    color: #fff;
+}
+
+/* Event Thumbnail */
+.eep-event-thumb {
+    position: relative;
+    overflow: hidden;
+    height: 200px;
+}
+
+.eep-event-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.eep-event-thumb:hover img {
+    transform: scale(1.05);
+}
+
+/* Event Content */
+.eep-event-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 25px;
+}
+
+/* Event Date */
+.eep-event-date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    color: #7f8c8d;
+}
+
+.eep-event-date .dashicons {
+    color: #3498db;
+}
+
+.eep-event-time {
+    margin-left: 15px;
+    padding-left: 15px;
+    border-left: 1px solid #eee;
+}
+
+/* Event Title */
+.eep-event-title {
+    margin: 0 0 15px 0;
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.eep-event-title a {
+    text-decoration: none;
+    color: #2c3e50;
+    transition: color 0.3s ease;
+}
+
+.eep-event-title a:hover {
+    color: #3498db;
+}
+
+/* Event Details */
+.eep-event-location,
+.eep-event-cost,
+.eep-event-organizer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #555;
+}
+
+.eep-event-location .dashicons {
+    color: #e74c3c;
+}
+
+.eep-event-cost .dashicons {
+    color: #27ae60;
+}
+
+.eep-event-organizer .dashicons {
+    color: #9b59b6;
+}
+
+/* Event Excerpt */
+.eep-event-excerpt {
+    color: #7f8c8d;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+/* Event Buttons */
+.eep-event-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.eep-event-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.eep-details-btn {
+    background: #3498db;
+    color: #fff;
+}
+
+.eep-details-btn:hover {
+    background: #2980b9;
+    color: #fff;
+}
+
+.eep-register-btn {
+    background: #2ecc71;
+    color: #fff;
+}
+
+.eep-register-btn:hover {
+    background: #27ae60;
+    color: #fff;
+}
+
+/* Load More Button */
+.eep-events-pagination {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.eep-load-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 30px;
+    background: #3498db;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.eep-load-more-btn:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+}
+
+.eep-btn-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #fff;
+    border-top-color: transparent;
+    border-radius: 50%;
+    display: none;
+    animation: eepSpin 0.8s linear infinite;
+}
+
+.eep-load-more-btn.loading .eep-btn-spinner {
+    display: inline-block;
+}
+
+@keyframes eepSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .eep-grid-tablet-1 .eep-events-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .eep-grid-tablet-2 .eep-events-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .eep-grid-tablet-3 .eep-events-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .eep-grid-tablet-4 .eep-events-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    .eep-grid-mobile-1 .eep-events-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .eep-grid-mobile-2 .eep-events-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .eep-grid-mobile-3 .eep-events-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .eep-grid-mobile-4 .eep-events-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .eep-event-buttons {
+        flex-direction: column;
+    }
+    
+    .eep-event-btn {
+        justify-content: center;
+    }
+    
+    .eep-event-date {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    
+    .eep-event-time {
+        margin-left: 0;
+        padding-left: 0;
+        border-left: none;
+    }
+}
+/* Additional Event Fields */
+.eep-event-full-address,
+.eep-event-category,
+.eep-event-organizer,
+.eep-event-attendees {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #555;
+}
+
+.eep-event-full-address .dashicons {
+    color: #9b59b6;
+}
+
+.eep-event-category .dashicons {
+    color: #e74c3c;
+}
+
+.eep-event-organizer .dashicons {
+    color: #3498db;
+}
+
+.eep-event-attendees .dashicons {
+    color: #2ecc71;
+}
+
+/* Sold Out Badge */
+.eep-sold-out-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #e74c3c;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 10;
+}
+
+.eep-sold-out {
+    opacity: 0.9;
+}
+
+.eep-sold-out .eep-event-card {
+    position: relative;
+}
+
+.eep-sold-out .eep-event-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.05);
+    pointer-events: none;
+}
+
+/* Map Button */
+.eep-map-btn {
+    background: #9b59b6 !important;
+    color: #fff !important;
+}
+
+.eep-map-btn:hover {
+    background: #8e44ad !important;
+}
+
+/* Single Event Template */
+.eep-single-event-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.eep-event-header {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.eep-event-featured-image {
+    height: 400px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.eep-event-featured-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.eep-event-header-meta {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.eep-featured-label,
+.eep-status-label,
+.eep-sold-out-label {
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.eep-featured-label {
+    background: #f1c40f;
+    color: #000;
+}
+
+.eep-sold-out-label {
+    background: #e74c3c;
+    color: #fff;
+}
+
+.eep-status-label.upcoming {
+    background: #3498db;
+    color: #fff;
+}
+
+.eep-status-label.ongoing {
+    background: #2ecc71;
+    color: #fff;
+}
+
+.eep-status-label.completed {
+    background: #95a5a6;
+    color: #fff;
+}
+
+.eep-status-label.cancelled {
+    background: #e74c3c;
+    color: #fff;
+}
+
+.eep-status-label.postponed {
+    background: #f39c12;
+    color: #fff;
+}
+
+.eep-event-content-wrapper {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.eep-event-main-content .eep-event-title {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.eep-event-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #555;
+}
+
+.eep-event-description {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #333;
+}
+
+.eep-event-description p {
+    margin-bottom: 20px;
+}
+
+.eep-event-details-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    border: 1px solid #eaeaea;
+    position: sticky;
+    top: 20px;
+}
+
+.eep-details-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #3498db;
+    font-size: 22px;
+    color: #2c3e50;
+}
+
+.eep-details-list {
+    margin-bottom: 30px;
+}
+
+.eep-detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.eep-detail-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.eep-detail-icon {
+    color: #3498db;
+    font-size: 20px;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.eep-detail-content {
+    flex-grow: 1;
+}
+
+.eep-detail-label {
+    display: block;
+    font-size: 12px;
+    color: #7f8c8d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.eep-detail-value {
+    display: block;
+    font-size: 16px;
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+.eep-detail-value a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+.eep-event-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.eep-register-button,
+.eep-map-button,
+.eep-website-button,
+.eep-sold-out-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.eep-register-button {
+    background: #2ecc71;
+    color: #fff;
+}
+
+.eep-register-button:hover {
+    background: #27ae60;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.eep-map-button {
+    background: #3498db;
+    color: #fff;
+}
+
+.eep-map-button:hover {
+    background: #2980b9;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.eep-website-button {
+    background: #9b59b6;
+    color: #fff;
+}
+
+.eep-website-button:hover {
+    background: #8e44ad;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.eep-sold-out-button {
+    background: #95a5a6;
+    color: #fff;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Responsive for Single Event */
+@media (max-width: 992px) {
+    .eep-event-content-wrapper {
+        grid-template-columns: 1fr;
+    }
+    
+    .eep-event-featured-image {
+        height: 300px;
+    }
+    
+    .eep-event-header-meta {
+        position: static;
+        margin-top: 15px;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 768px) {
+    .eep-event-featured-image {
+        height: 250px;
+    }
+    
+    .eep-event-main-content .eep-event-title {
+        font-size: 28px;
+    }
+    
+    .eep-details-title {
+        font-size: 20px;
+    }
+}
+/* Modern Events Grid System */
+.eep-grid-container {
+    display: grid;
+    grid-template-columns: repeat(var(--columns, 3), 1fr);
+    gap: var(--grid-gap, 30px);
+}
+
+.eep-event-card {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Modern Card Layouts */
+.eep-layout-card-modern .eep-event-card {
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.eep-layout-card-minimal .eep-event-card {
+    border: 1px solid #eaeaea;
+    background: transparent;
+    box-shadow: none;
+}
+
+.eep-layout-card-horizontal .eep-event-card {
+    display: flex;
+    align-items: center;
+}
+
+/* Masonry Layout */
+.eep-layout-masonry .eep-grid-container {
+    grid-auto-rows: masonry;
+}
+
+/* Equal Height */
+.eep-equal-height-yes .eep-event-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.eep-equal-height-yes .eep-card-content {
+    flex: 1;
+}
+
+/* Hover Animations */
+.eep-event-card.hover-lift:hover {
+    transform: translateY(-8px);
+}
+
+.eep-event-card.hover-scale:hover {
+    transform: scale(1.03);
+}
+
+.eep-event-card.hover-slide:hover .eep-event-thumbnail {
+    transform: scale(1.1);
+}
+
+/* Modern Meta Items */
+.eep-meta-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.eep-meta-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.eep-meta-content {
+    flex: 1;
+}
+
+/* Date Badge Style */
+.eep-date-style-badge .eep-event-date {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* Cost Badge */
+.eep-cost-style-badge .eep-event-cost {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+    .eep-grid-container {
+        grid-template-columns: repeat(var(--columns-tablet, 2), 1fr);
+    }
+    
+    .eep-layout-card-horizontal .eep-event-card {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 767px) {
+    .eep-grid-container {
+        grid-template-columns: repeat(var(--columns-mobile, 1), 1fr);
+        gap: 20px;
+    }
+    
+    .eep-event-card {
+        border-radius: 12px !important;
+    }
+}
+
+/* Loading Animation */
+.eep-load-more-container {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.eep-load-more-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.eep-load-more-btn.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: eep-spin 0.8s linear infinite;
+    margin: -10px 0 0 -10px;
+}
+
+@keyframes eep-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Modern Image Overlay */
+.eep-event-thumbnail {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px 12px 0 0;
+}
+
+.eep-event-thumbnail::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.1) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.eep-event-card:hover .eep-event-thumbnail::after {
+    opacity: 1;
+}
+
+/* Accessibility */
+.eep-event-card:focus-within {
+    outline: 2px solid #3498db;
+    outline-offset: 2px;
+}
+
+/* Print Styles */
+@media print {
+    .eep-event-card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+        page-break-inside: avoid;
+    }
+}
+/* ============================================
+   MODERN EVENT CARD DESIGN SYSTEM
+   ============================================ */
+
+/* Card Container */
+.eep-event-card-modern {
+    position: relative;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.eep-event-card-modern:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Card Header - Image Area */
+.eep-card-header {
+    position: relative;
+    overflow: hidden;
+}
+
+.eep-event-thumbnail-modern {
+    position: relative;
+    height: 220px;
+    width: 100%;
+}
+
+.eep-event-thumbnail-modern img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.eep-event-card-modern:hover .eep-event-thumbnail-modern img {
+    transform: scale(1.05);
+}
+
+.eep-image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(0, 0, 0, 0.7) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.eep-event-card-modern:hover .eep-image-overlay {
+    opacity: 1;
+}
+
+.eep-image-link {
+    display: block;
+    height: 100%;
+    width: 100%;
+    position: relative;
+}
+
+/* Badges System */
+.eep-card-badges {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 2;
+}
+
+.eep-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    max-width: fit-content;
+}
+
+.eep-featured-badge-modern {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #000;
+}
+
+.eep-status-badge-modern {
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    backdrop-filter: blur(10px);
+}
+
+.eep-soldout-badge-modern {
+    background: linear-gradient(135deg, #FF4757, #FF3838);
+    color: white;
+}
+
+.eep-category-badge {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Card Body */
+.eep-card-body {
+    padding: 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Title */
+.eep-event-title-modern {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.eep-event-title-modern a {
+    color: #1a1a1a;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    display: block;
+}
+
+.eep-event-title-modern a:hover {
+    color: #3498db;
+}
+
+/* Meta Groups */
+.eep-meta-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.eep-meta-group:last-child {
+    border-bottom: none;
+}
+
+.eep-meta-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+    border-radius: 8px;
+    color: #3498db;
+}
+
+.eep-custom-icon {
+    font-size: 16px;
+    color: #3498db;
+}
+
+.eep-meta-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Date & Time */
+.eep-date-group .eep-meta-content {
+    gap: 8px;
+}
+
+.eep-event-date-modern {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.eep-date {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.eep-event-time-modern {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #7f8c8d;
+}
+
+.eep-time-icon {
+    font-size: 14px;
+}
+
+.eep-time-separator {
+    color: #bdc3c7;
+}
+
+/* Location */
+.eep-event-location-modern {
+    font-size: 15px;
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+.eep-full-address {
+    font-size: 13px;
+    color: #7f8c8d;
+    margin-top: 2px;
+}
+
+/* Organizer */
+.eep-organizer-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+.eep-contact-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #3498db;
+    margin-top: 4px;
+}
+
+.eep-contact-info a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.eep-contact-info a:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+/* Price Tag */
+.eep-price-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+    max-width: fit-content;
+}
+
+.eep-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #27ae60;
+}
+
+.eep-price.eep-free {
+    color: #27ae60;
+}
+
+/* Attendance Info */
+.eep-attendance-info {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 8px 0;
+}
+
+.eep-attendance-stats {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.eep-attendance-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 10px;
+    color: #3498db;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.eep-attendance-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.eep-total-spots {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.eep-attendance-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.eep-progress-bar {
+    height: 6px;
+    background: #e9ecef;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.eep-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+    border-radius: 3px;
+    transition: width 0.6s ease;
+}
+
+.eep-progress-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #7f8c8d;
+}
+
+/* Excerpt */
+.eep-event-excerpt-modern {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #555;
+    margin: 8px 0;
+}
+
+/* Card Actions */
+.eep-card-actions {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.eep-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid transparent;
+    cursor: pointer;
+    min-height: 44px;
+}
+
+.eep-btn-primary {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    flex: 1;
+    min-width: 140px;
+}
+
+.eep-btn-secondary {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: white;
+    flex: 1;
+    min-width: 140px;
+}
+
+.eep-btn-outline {
+    background: transparent;
+    color: #3498db;
+    border-color: #3498db;
+    flex: 1;
+    min-width: 120px;
+}
+
+.eep-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.eep-btn-primary:hover {
+    background: linear-gradient(135deg, #2980b9, #1c6ea4);
+}
+
+.eep-btn-secondary:hover {
+    background: linear-gradient(135deg, #27ae60, #219653);
+}
+
+.eep-btn-outline:hover {
+    background: #3498db;
+    color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .eep-event-thumbnail-modern {
+        height: 180px;
+    }
+    
+    .eep-card-body {
+        padding: 20px;
+        gap: 16px;
+    }
+    
+    .eep-event-title-modern {
+        font-size: 18px;
+    }
+    
+    .eep-card-actions {
+        flex-direction: column;
+    }
+    
+    .eep-btn {
+        width: 100%;
+    }
+    
+    .eep-meta-group {
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px 0;
+    }
+    
+    .eep-meta-icon {
+        align-self: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .eep-event-thumbnail-modern {
+        height: 160px;
+    }
+    
+    .eep-card-body {
+        padding: 16px;
+        gap: 14px;
+    }
+    
+    .eep-event-title-modern {
+        font-size: 16px;
+    }
+    
+    .eep-date {
+        font-size: 14px;
+    }
+    
+    .eep-price {
+        font-size: 16px;
+    }
+    
+    .eep-badge {
+        font-size: 11px;
+        padding: 4px 10px;
+    }
+}
+
+/* Status Colors */
+.eep-status-upcoming {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+}
+
+.eep-status-ongoing {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: white;
+}
+
+.eep-status-completed {
+    background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+    color: white;
+}
+
+.eep-status-cancelled {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+}
+
+.eep-status-postponed {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: white;
+}
+
+/* Featured Event Styling */
+.eep-featured-event {
+    border: 2px solid #FFD700;
+}
+
+.eep-featured-event .eep-card-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #FFD700, #FFA500);
+    z-index: 3;
+}
+
+/* Grid Layout Improvements */
+.eep-events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+@media (max-width: 768px) {
+    .eep-events-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .eep-events-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+/* ============================================
+   MODERN EVENT CARD - COMPLETE CSS
+   ============================================ */
+
+/* Grid Layout */
+.eep-events-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns, 3), 1fr);
+    gap: var(--grid-gap, 30px);
+}
+
+/* Card Container */
+.eep-event-card {
+    position: relative;
+    background: var(--card-bg, #ffffff);
+    border: 1px solid var(--card-border-color, #e0e0e0);
+    border-radius: var(--card-border-radius, 12px);
+    overflow: hidden;
+    box-shadow: var(--card-box-shadow, 0 2px 12px rgba(0,0,0,0.05));
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.eep-event-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+/* Image */
+.eep-event-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--image-border-radius, 12px 12px 0 0);
+}
+
+.eep-event-image img {
+    width: 100%;
+    height: var(--image-height, 200px);
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.eep-event-card:hover .eep-event-image img {
+    transform: scale(1.05);
+}
+
+/* Image Badges */
+.eep-image-badges {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 10;
+}
+
+/* Content Area */
+.eep-event-content {
+    padding: 25px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Title */
+.eep-event-title {
+    margin: 0;
+    font-size: var(--title-font-size, 20px);
+    font-weight: var(--title-font-weight, 600);
+    line-height: 1.4;
+}
+
+.eep-event-title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.eep-event-title a:hover {
+    color: var(--title-hover-color, #0073aa);
+}
+
+/* Meta Items */
+.eep-event-meta-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: var(--meta-spacing, 10px);
+}
+
+.eep-event-meta-item .dashicons {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* Date & Time */
+.eep-event-date {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.eep-event-time {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Location */
+.eep-full-address {
+    font-size: 13px;
+    color: #888;
+    margin-top: 4px;
+}
+
+/* Organizer Info */
+.eep-event-organizer-email,
+.eep-event-organizer-phone,
+.eep-event-website {
+    margin-left: 26px;
+    margin-top: 4px;
+}
+
+.eep-event-organizer-email a,
+.eep-event-organizer-phone a,
+.eep-event-website a {
+    color: var(--content-link-color, #0073aa);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.eep-event-organizer-email a:hover,
+.eep-event-organizer-phone a:hover,
+.eep-event-website a:hover {
+    color: var(--content-link-hover-color, #005a87);
+    text-decoration: underline;
+}
+
+/* Cost */
+.eep-cost-text.eep-free {
+    color: #4caf50;
+    font-weight: 600;
+}
+
+/* Excerpt */
+.eep-event-excerpt {
+    line-height: 1.6;
+    margin: 10px 0;
+    color: var(--content-color, #666);
+}
+
+/* Buttons */
+.eep-event-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--button-spacing, 10px);
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.eep-event-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: var(--button-padding, 10px 20px);
+    border-radius: var(--button-border-radius, 6px);
+    font-size: var(--button-font-size, 14px);
+    font-weight: var(--button-font-weight, 500);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.eep-event-button .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+/* Badges */
+.eep-event-badge {
+    display: inline-block;
+    padding: var(--badge-padding, 4px 10px);
+    font-size: var(--badge-font-size, 12px);
+    font-weight: var(--badge-font-weight, 600);
+    border-radius: var(--badge-border-radius, 4px);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.eep-featured-badge {
+    background: var(--featured-badge-bg, #ff9800);
+    color: var(--featured-badge-color, #fff);
+}
+
+.eep-status-upcoming {
+    background: var(--status-upcoming-bg, #2196f3);
+    color: var(--status-upcoming-color, #fff);
+}
+
+.eep-status-ongoing {
+    background: var(--status-ongoing-bg, #4caf50);
+    color: var(--status-ongoing-color, #fff);
+}
+
+.eep-sold-out-badge {
+    background: var(--soldout-badge-bg, #f44336);
+    color: var(--soldout-badge-color, #fff);
+}
+
+/* Category */
+.eep-event-category {
+    display: inline-block;
+    padding: 4px 12px;
+    background: #f5f5f5;
+    color: #666;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    align-self: flex-start;
+}
+
+/* Layout Presets */
+.eep-layout-minimal .eep-event-content {
+    padding: 20px;
+    gap: 12px;
+}
+
+.eep-layout-minimal .eep-event-excerpt,
+.eep-layout-minimal .eep-event-attendees,
+.eep-layout-minimal .eep-event-website {
+    display: none;
+}
+
+.eep-layout-detailed .eep-event-content {
+    padding: 30px;
+    gap: 18px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .eep-events-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .eep-events-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .eep-event-content {
+        padding: 20px;
+    }
+    
+    .eep-event-buttons {
+        flex-direction: column;
+    }
+    
+    .eep-event-button {
+        width: 100%;
+    }
+}
+
+/* Hover Animations */
+.eep-event-card.elementor-animation-grow {
+    transition-duration: 0.3s;
+}
+
+.eep-event-card.elementor-animation-grow:hover {
+    transform: scale(1.02);
+}
+
+.eep-event-card.elementor-animation-shrink:hover {
+    transform: scale(0.98);
+}
+
+.eep-event-card.elementor-animation-pulse:hover {
+    animation: pulse 1s;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+/* Fix for Custom Layout Badges */
+.eep-layout-custom .eep-event-badge {
+    display: inline-block;
+    margin-right: 8px;
+    margin-bottom: 10px;
+    position: relative;
+    top: 0;
+    left: 0;
+    vertical-align: middle;
+}
+
+.eep-layout-custom .eep-image-badges {
+    display: none !important;
+}
+
+/* Ensure badges show in custom layout */
+.eep-layout-custom .eep-featured-badge {
+    background: var(--featured-badge-bg, #ff9800) !important;
+    color: var(--featured-badge-color, #fff) !important;
+}
+
+/* Image in custom layout */
+.eep-layout-custom .eep-event-image {
+    margin-bottom: 15px;
+}
+
+/* Buttons in custom layout */
+.eep-layout-custom .eep-event-buttons {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+/* Ensure all elements are visible in custom layout */
+.eep-layout-custom .eep-event-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
